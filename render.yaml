@@ -1,0 +1,19 @@
+services:
+  - type: worker
+    name: telegram-welcome-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: DEFAULT_OWNER_NAME
+        value: Group Owner
+      - key: DEFAULT_OWNER_LINK
+        value: https://t.me/telegram
+      - key: DB_PATH
+        value: /var/data/welcome_bot.db
+    disk:
+      name: bot-data
+      mountPath: /var/data
+      sizeGB: 1
